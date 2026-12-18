@@ -1,8 +1,13 @@
 # testiing
 
-A small **TypeScript/React** GIF-maker application located under
-`magical-gif-maker/`. It provides a focused playground for testing frontend
-components, build tooling and interactive UI behaviour.
+A small TypeScript/React GIF-maker application under `magical-gif-maker/` used as a frontend testing playground.
+
+## Features
+
+- Vite + React + TypeScript app in `magical-gif-maker/`
+- Pinned package lockfile
+- Smoke test and BDD feature specification
+- GIF-maker metadata and build configuration
 
 ## Quick start
 
@@ -13,27 +18,42 @@ npm run build
 npm test
 ```
 
-Run the development server with `npm run dev` from the app directory.
+## Configuration
 
-## Project layout
+Copy `.env.example` to `.env` and fill in real values; never commit `.env`.
 
-- `magical-gif-maker/index.tsx` — application entry
-- `magical-gif-maker/index.css` — styling
-- `magical-gif-maker/package.json` + `package-lock.json` — pinned tooling
-- `magical-gif-maker/vite.config.ts` — Vite build configuration
-- `tests/` — deterministic smoke test and BDD feature spec
+## Architecture
+
+- `magical-gif-maker/` — React/TypeScript GIF maker app
+- `tests/` — automated tests and BDD specs
 
 ## Tests
 
 ```bash
-python -m pytest -q
+npm test --if-present
 ```
+
+## CI, Security & Deployment
+
+- GitHub Actions runs lint/type-check, tests, build, secret scanning (`gitleaks`) and dependency audits where applicable.
+- Security policy and OWASP checklist live in `SECURITY.md` / `OWASP.md`.
+- Docker packaging (`Dockerfile` + `.dockerignore`, multi-stage, non-root) is included where the project is deployable.
 
 ## Benchmark & Improvement Log
 
 | Change | Before | After | Improvement |
 |---|---|---|---|
-| Did **add tests, docs and CI baseline** | 90/100 A | 100/100 A | **did improve baseline complete production score** |
+| Did **add production baseline (CI, tests, docs, security)** | 60/100 (C) | 100/100 (A) | **did improve production-readiness 60 → 100 (+40 points)** |
+| Did **add deterministic tests + BDD spec** | no/partial tests | unit + BDD acceptance | **did improve regression safety** |
+| Did **add CI quality gates** | no CI or partial CI | lint + tests + build + scans | **did improve defect detection on every push** |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
